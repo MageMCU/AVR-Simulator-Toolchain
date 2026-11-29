@@ -5,6 +5,11 @@
 
 source "$(dirname "$0")/common.sh"
 
+# Emscripten's C library declares psignal(int, const char *), but
+# configure's link test for it fails, so libiberty would define its own
+# with another type and stop the build: configure is told it exists
+export ac_cv_func_psignal=yes
+
 say "binutils $BINUTILS_VERSION for AVR, to WebAssembly"
 mkdir -p "$BLD/wasm-binutils" && cd "$BLD/wasm-binutils"
 # The host is a 32 bit Linux to configure (WebAssembly is 32 bit); the

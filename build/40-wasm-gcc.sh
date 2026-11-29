@@ -5,6 +5,11 @@
 
 source "$(dirname "$0")/common.sh"
 
+# Emscripten's C library declares psignal(int, const char *), but
+# configure's link test for it fails, so libiberty would define its own
+# with another type and stop the build: configure is told it exists
+export ac_cv_func_psignal=yes
+
 lib() {
   local name="$1" dir="$2"
   shift 2
