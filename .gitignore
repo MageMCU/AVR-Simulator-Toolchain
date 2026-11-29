@@ -1,0 +1,4 @@
+# Build output (made by build/, never committed)
+work/
+dist/
+emsdk/
