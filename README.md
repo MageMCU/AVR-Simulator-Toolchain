@@ -69,4 +69,5 @@ Exception), LICENSE (MIT, this repository's own files); see SOURCE.md.
 
 | Version | Date | Change |
 |---|---|---|
+| 1.0.0 | 20261129 | The first build stopped at step 0: avr-libc 2.1.0 is fetched from Savannah, its home (GitHub releases begin at 2.2.0). The GitHub actions moved to their Node.js 24 versions (checkout v6, cache v5, upload-artifact v6, setup-node v6) |
 | 1.0.0 | 20261129 | First version: the build scripts, the workflow, the self test, the notices. The toolchain keeps its own version, apart from the simulator's. Step 5 and the self test were run with a native avr-gcc 7.3.0 and stand-in WebAssembly tools: Blink, a sketch using every library with attachInterrupt, tone, and EEPROM, and a math and String sketch all build (2,402, 7,316, and 7,230 bytes); the assets are 2.7 MB |

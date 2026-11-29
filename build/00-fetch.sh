@@ -25,8 +25,10 @@ get "$GNU/binutils/binutils-$BINUTILS_VERSION.tar.xz"
 get "$INFRA/gmp-$GMP_VERSION.tar.bz2"
 get "$INFRA/mpfr-$MPFR_VERSION.tar.bz2"
 get "$INFRA/mpc-$MPC_VERSION.tar.gz"
-get "https://github.com/avrdudes/avr-libc/releases/download/\
-avr-libc-${AVRLIBC_VERSION//./_}-release/avr-libc-$AVRLIBC_VERSION.tar.bz2"
+# avr-libc 2.1.0 was released on Savannah (GitHub releases begin at
+# 2.2.0)
+get "https://download.savannah.gnu.org/releases/avr-libc/\
+avr-libc-$AVRLIBC_VERSION.tar.bz2"
 get "https://github.com/arduino/ArduinoCore-avr/archive/refs/tags/\
 $ARDUINO_AVR_VERSION.tar.gz" "ArduinoCore-avr-$ARDUINO_AVR_VERSION.tar.gz"
 get "https://github.com/arduino-libraries/Servo/archive/refs/tags/\

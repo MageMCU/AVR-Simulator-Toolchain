@@ -12,7 +12,7 @@ release's file avr-toolchain-<version>-source.tar, which holds:
 | GCC (cc1plus) | 7.3.0 | GPL v3; libgcc with the GCC Runtime Library Exception (COPYING.RUNTIME) | ftp.gnu.org/gnu/gcc |
 | GNU binutils (as, ld, objcopy) | 2.42 | GPL v3 | ftp.gnu.org/gnu/binutils |
 | GMP, MPFR, MPC (linked into cc1plus) | 6.1.0, 3.1.4, 1.0.3 | LGPL v3 | gcc.gnu.org/pub/gcc/infrastructure |
-| avr-libc | 2.1.0 | BSD style | github.com/avrdudes/avr-libc |
+| avr-libc | 2.1.0 | BSD style | download.savannah.gnu.org/releases/avr-libc |
 | Arduino AVR core, Wire, SPI | 1.8.6 | LGPL 2.1 (COPYING.LIB) | github.com/arduino/ArduinoCore-avr |
 | Servo | 1.2.2 | LGPL 2.1 | github.com/arduino-libraries/Servo |
 | The build scripts (build/), the self test (tests/), the workflow, the patches (patches/) | this repo | MIT (LICENSE) | this repository |

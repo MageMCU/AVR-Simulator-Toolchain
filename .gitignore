@@ -2,3 +2,5 @@
 work/
 dist/
 emsdk/
+# macOS Finder settings files
+.DS_Store

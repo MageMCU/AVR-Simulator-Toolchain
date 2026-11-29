@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 340
     steps:
       - name: The repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: The build machine's tools
         run: |
@@ -39,7 +39,7 @@ jobs:
           ./emsdk/emsdk activate "$EMSDK_VERSION"
 
       - name: Cache the sources
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: work/src/*.tar.*
           key: sources-${{ hashFiles('versions.env') }}
@@ -70,7 +70,7 @@ jobs:
         run: bash build/60-package.sh
 
       - name: Node (for the self test)
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22
 
@@ -78,7 +78,7 @@ jobs:
         run: node tests/selftest.mjs dist/avr
 
       - name: Keep the build (every run)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: avr-toolchain
           path: |
