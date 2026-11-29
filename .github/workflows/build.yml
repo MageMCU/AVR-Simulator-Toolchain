@@ -1,1 +1,96 @@
+# AVR-Simulator-Toolchain: builds the compiler for the AVR Simulator on
+# GitHub's servers, and on a version tag (v1.0.0) publishes the release:
+# the site's files and their Corresponding Source (GPL v3, section 6)
+# Carpenter Software, MIT (this file)
 
+name: Build the AVR toolchain
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    # A push that changes only documents (README.md, SOURCE.md) does not
+    # rebuild; tags always build
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 340
+    steps:
+      - name: The repo
+        uses: actions/checkout@v4
+
+      - name: The build machine's tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential texinfo bison flex \
+            libgmp-dev libmpfr-dev libmpc-dev zip m4 python3
+
+      - name: Emscripten (pinned in versions.env)
+        run: |
+          source versions.env
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git
+          ./emsdk/emsdk install "$EMSDK_VERSION"
+          ./emsdk/emsdk activate "$EMSDK_VERSION"
+
+      - name: Cache the sources
+        uses: actions/cache@v4
+        with:
+          path: work/src/*.tar.*
+          key: sources-${{ hashFiles('versions.env') }}
+
+      - name: 0. The sources
+        run: bash build/00-fetch.sh
+
+      - name: 1. Native avr-gcc
+        run: bash build/10-native.sh
+
+      - name: 2. avr-libc
+        run: bash build/20-avr-libc.sh
+
+      - name: 3. binutils to WebAssembly
+        run: |
+          source ./emsdk/emsdk_env.sh
+          bash build/30-wasm-binutils.sh
+
+      - name: 4. cc1plus to WebAssembly
+        run: |
+          source ./emsdk/emsdk_env.sh
+          bash build/40-wasm-gcc.sh
+
+      - name: 5. The Arduino core, libraries, and assets
+        run: bash build/50-arduino.sh
+
+      - name: 6. Package
+        run: bash build/60-package.sh
+
+      - name: Node (for the self test)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 7. Self test (compiles tests/sketches with the new tools)
+        run: node tests/selftest.mjs dist/avr
+
+      - name: Keep the build (every run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: avr-toolchain
+          path: |
+            dist/avr-toolchain-*.zip
+            dist/SHA256SUMS
+          retention-days: 30
+
+      - name: Publish the release (version tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/avr-toolchain-*.zip
+            dist/avr-toolchain-*-source.tar
+            dist/SHA256SUMS
