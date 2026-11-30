@@ -39,7 +39,11 @@ emconfigure "$SRC/gcc-$GCC_VERSION/configure" --target=avr \
   --with-mpc="$WASMLIBS" MAKEINFO=missing \
   CC_FOR_BUILD=gcc CXX_FOR_BUILD=g++ \
   CFLAGS="-O2" CXXFLAGS="-O2 -std=gnu++98 -Wno-register"
-emmake make -j"$JOBS" all-gcc LDFLAGS="$EMCC_TOOL_FLAGS"
+# Only cc1plus: TARGET-gcc picks what is made in the gcc folder after its
+# libraries (the default, all, also links tools such as gcov-tool, which
+# need functions Emscripten lacks)
+emmake make -j"$JOBS" all-gcc TARGET-gcc=cc1plus \
+  LDFLAGS="$EMCC_TOOL_FLAGS"
 
 mkdir -p "$DIST/avr/tools"
 cp gcc/cc1plus "$DIST/avr/tools/cc1plus.mjs"
